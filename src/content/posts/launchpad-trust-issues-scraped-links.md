@@ -3,7 +3,6 @@ title: "Trust issues: how scraped links exposed my AI job bot to phishing, XSS a
 description: "Three security holes I found in LaunchPAD, my job-search agent: a look-alike link that could have taken my Seek password, an XSS link waiting in my dashboard, and SSRF. All three came from one bad assumption."
 pubDate: 2026-12-06
 tags: ["ai-security", "web-security", "vibe-coding"]
-draft: true
 ---
 
 [LaunchPAD](https://github.com/su-satoshi/LaunchPAD) is my job-search automation project. It scrapes job boards, careers pages and forum threads, saves what it finds to a dashboard, and can auto-apply through a browser agent that is signed in to my job portal accounts. Claude and ChatGPT wrote most of the code. I designed it, directed the work, and reviewed what came back for security problems.
