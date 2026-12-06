@@ -1,5 +1,5 @@
 ---
-title: "Trust issues: my AI-built job bot believed every link it scraped"
+title: "Trust issues: how scraped links exposed my AI job bot to phishing, XSS and SSRF"
 description: "Three security holes I found in LaunchPAD, my job-search agent: a look-alike link that could have taken my Seek password, an XSS link waiting in my dashboard, and SSRF. All three came from one bad assumption."
 pubDate: 2026-12-06
 tags: ["ai-security", "web-security", "vibe-coding"]
