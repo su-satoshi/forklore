@@ -13,11 +13,13 @@ Everyone is welcome here, whether you work in security, you're studying it, or y
 
 ## What to expect
 
-- **Australian breaches, explained:** the big incidents as they happen, with a plain-English look at the impact, the cause (once it's known), and a practical checklist to protect yourself.
-- **The latest in cybersecurity:** big events as they unfold, from new attacks and disclosures to shifts like the race to post-quantum cryptography, and what they mean in practice.
-- **My own findings:** vulnerabilities I come across, write-ups from my projects, labs and CTFs, with the reasoning behind each step and not just the commands.
-- **AI vulnerabilities:** prompt injection, vibe-coded apps shipped without review, and what goes wrong when models get tools.
-- **Cryptography and blockchain:** how the maths actually works, what quantum computers and AI really threaten, and where the hype outruns it.
+- **The latest in cybersecurity:** big events as they unfold, from new attacks and disclosures to industry-wide shifts, and what they mean in practice.
+- **Data leaks and breaches:** Australian incidents as they happen, with a plain-English look at the impact, the cause (once it's known), and a practical checklist to protect yourself.
+- **Privacy:** what companies collect about you, where it ends up, and how to keep more of it to yourself.
+- **Quantum cryptography:** what quantum computers (and now AI) really threaten, which cryptography survives, and the race to post-quantum.
+- **Blockchains:** how the maths actually works, where the security holds up, and where the hype outruns it.
+- **Bugs and my own findings:** vulnerabilities I come across, plus write-ups from my projects, labs and CTFs, with the reasoning behind each step and not just the commands.
+- **How-tos:** practical guides you can follow, from locking down your accounts to setting up your own security lab.
 
 ## How I work
 
