@@ -1,12 +1,12 @@
 ---
-title: "Quantum series, part 3: Vitalik says elliptic curves got weaker. Ethereum's plan, explained simply"
+title: "Quantum series, part 2: Vitalik says elliptic curves got weaker. Ethereum's plan, explained simply"
 description: "What Vitalik Buterin posted about weakened elliptic curves, BN254 and BLS12-381, what the Ethereum Foundation told Tornado Cash users, and how Ethereum plans to become quantum-safe, in plain English."
-pubDate: 2026-12-09
+pubDate: 2026-12-11
 tags: ["quantum", "cryptography", "ethereum", "blockchain"]
 draft: true
 ---
 
-*Part 3 of the quantum series. [Part 2](/forklore/posts/quantum-series-2-ai-labs-bitcoin-satoshi-coins/) covers what the AI labs disclosed. Everything here is as of 9 December 2026.*
+*Part 2 of the quantum series. [Part 1](/forklore/posts/quantum-series-1-bitcoin-quantum-readiness/) covers what the AI labs disclosed and how ready Bitcoin is. Everything here is as of 11 December 2026.*
 
 On 6 and 7 December, Vitalik Buterin posted a thread on X that read like an alarm from someone who doesn't usually ring them. The short version: rumours suggest elliptic curves have been significantly weakened, two curves Ethereum depends on are less safe than everyone assumed, and Ethereum is speeding up its move to quantum-safe cryptography.
 
@@ -37,7 +37,7 @@ BLS12-381 and BN254 are **pairing-friendly** curves. They support an extra opera
 **1. "Whisper networks" point to elliptic curves being significantly weakened.**
 He was clear that this is unconfirmed: rumours, not a published attack. His reading is that the weakening is not laptop-attackable, but also no longer 128-bit.
 
-*In plain English:* he's heard enough from people he trusts to believe something real was found, probably the weaknesses Anthropic and OpenAI disclosed (part 2), but he hasn't seen it.
+*In plain English:* he's heard enough from people he trusts to believe something real was found, probably the weaknesses Anthropic and OpenAI disclosed (part 1), but he hasn't seen it.
 
 **2. BN254 was already down to about 78 bits, and could fall to around 60.**
 BN254 was designed in an era when people thought it had 128 bits. Known attacks that exploit its pairing structure had already cut that to roughly 78 bits, he said, before any new results. If a new weakening stacks on top, it might drop to about 60 bits, maybe more or less. He described BN254 as fine for pocket change but breakable at very high cost. Ledger's CTO, Charles Guillemet, pushed back that the 78-bit figure rests on work that hasn't been peer-reviewed, so treat the exact numbers as rough.
@@ -80,7 +80,7 @@ This is the part being tested right now:
 
 - **pq-devnet-0** launched on 23 November.
 - **pq-devnet-1** followed on 27 November with 10,000 validators on 20 nodes.
-- **pq-devnet-2** was set to launch on 8 December with **65,536 validators on 182 nodes**, using leanXMSS from its very first block. Developer Terence Tsao said the goal is real performance numbers for a minimal version of the upgrade.
+- **pq-devnet-2** launched on 8 December with **65,536 validators on 182 nodes** and eight consensus clients, using leanXMSS from its very first block, and it's finalising blocks. Developer Terence Tsao said the goal is real performance numbers for a minimal version of the upgrade. The big open question is whether the network can cope with leanXMSS signatures, which are much larger than BLS ones, so developers are comparing three ways of sharing the proofs that bundle them.
 
 ### 2. Wallets: ECDSA → your choice of signature
 
@@ -92,11 +92,18 @@ Ethereum's blob data uses KZG commitments on BLS12-381, which are also exposed. 
 
 ### 4. App-level SNARKs
 
-Apps choose their own proof systems. The BN254 advisory is effectively the first forced migration: move to STARKs or other hash-based proofs ([part 1](/forklore/posts/quantum-series-1-which-chains-are-quantum-safe/) explains why STARKs survive).
+Apps choose their own proof systems. The BN254 advisory is effectively the first forced migration: move to STARKs or other hash-based proofs ([part 1](/forklore/posts/quantum-series-1-bitcoin-quantum-readiness/) covers why hash-based systems like Starknet's STARKs survive).
 
 ### When?
 
-Before December, ethereum.org pointed to around 2029 for full post-quantum protection, and Justin Drake had proposed pulling the base-protocol upgrade forward to December 2028. Vitalik's posts say even that is now being accelerated for consensus, but there's no new public date yet.
+Before December, ethereum.org pointed to around 2029 for full post-quantum protection, and Justin Drake had proposed pulling the base-protocol upgrade forward to December 2028.
+
+Then, on 8 December, Vitalik said his current opinion is that Ethereum should **sprint a "slim" upgrade onto mainnet by June 2027**. It would be built around two pieces:
+
+- **EIP-8288** (by Vitalik and Thomas Coratger) bundles a block's signatures and proofs into one proof per block. It's still a draft.
+- **leanPCS**, which would make STARKs checkable on-chain with no trusted setup and speed up proving on users' own devices.
+
+His reason was privacy. With BN254 no longer safe, he said there's currently no good option for doing $100 million-scale things privately on Ethereum. June is his opinion, not an agreed schedule, and the full migration (wallets, data availability, everything else) still runs into 2027 and beyond.
 
 ## What it means for you
 
@@ -104,7 +111,7 @@ Before December, ethereum.org pointed to around 2029 for full post-quantum prote
 - **Using Tornado Cash, RAILGUN, Privacy Pools or a BN254-based bridge?** Follow the project's guidance, and in Tornado Cash's case withdraw over the coming weeks.
 - **Building anything on BN254?** Treat it as broken and plan a migration.
 
-The honest summary: Ethereum's most exposed pieces are the clever ones (pairings, aggregation, tiny proofs), and its plan is to replace them with the dullest, most trusted primitive available, the hash function. Part 4 shows that Bitcoin users can already do something similar, without waiting for an upgrade.
+The honest summary: Ethereum's most exposed pieces are the clever ones (pairings, aggregation, tiny proofs), and its plan is to replace them with the dullest, most trusted primitive available, the hash function. Part 3 shows that Bitcoin users can already do something similar, without waiting for an upgrade.
 
 ## Sources
 
@@ -116,3 +123,4 @@ The honest summary: Ethereum's most exposed pieces are the clever ones (pairings
 - [Forklog: pq-devnet-0, 1 and 2](https://forklog.com/en/?p=107878)
 - [ethereum.org: post-quantum cryptography on Ethereum](https://ethereum.org/roadmap/security/quantum-resistance/)
 - [Kate Grey: Ethereum's layer-by-layer Q-day map](https://katemgrey.substack.com/p/how-is-ethereum-preparing-for-q-day)
+- [Bankless: Ethereum launches larger post-quantum testnet as Vitalik pushes for a June upgrade](https://www.bankless.com/read/news/ethereum-launches-larger-post-quantum-testnet-as-vitalik-pushes-for-a-june-upgrade)
